@@ -1,0 +1,71 @@
+/* ===== INFINITE SCROLLING SKILLS ===== */
+.marqueeContainer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 16px 0;
+  display: flex;
+  /* Force GPU compositing layer so animation is smooth on mobile */
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  will-change: contents;
+}
+
+/* Gradient fades (left & right) for cinematic entry/exit */
+.marqueeContainer::before,
+.marqueeContainer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: clamp(60px, 15vw, 200px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marqueeContainer::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg) 0%, transparent 100%);
+}
+
+.marqueeContainer::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg) 0%, transparent 100%);
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 20px;
+  padding-right: 20px; /* Crucial: Matches gap for flawless seamless looping */
+  width: max-content;
+  /* GPU-accelerated so Framer Motion animation works on mobile */
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.skillPill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px; /* Pill shape */
+  color: rgba(240, 244, 255, 0.85); /* Soft text color */
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap; /* No wrapping */
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skillPill:hover {
+  border-color: rgba(91, 140, 255, 0.5);
+  background: rgba(91, 140, 255, 0.08);
+  box-shadow: 0 0 20px rgba(91, 140, 255, 0.2);
+}

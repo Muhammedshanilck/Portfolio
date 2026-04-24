@@ -1,0 +1,342 @@
+.about {
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
+  z-index: 10; /* Ensure it stays above the sticky hero */
+}
+
+.sectionGlow {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(91, 140, 255, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ===== SECTION LABEL ===== */
+.sectionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.labelDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  box-shadow: 0 0 8px rgba(91, 140, 255, 0.8);
+  flex-shrink: 0;
+}
+
+/* ===== HEADING ===== */
+.heading {
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(48px, 6vw, 80px);
+  max-width: 800px;
+  color: var(--color-text);
+}
+
+/* ===== TWO-COLUMN GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  margin-bottom: clamp(60px, 8vw, 100px);
+  align-items: start;
+}
+
+/* ===== BIO COLUMN ===== */
+.bioColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bioParagraph {
+  font-size: clamp(15px, 1.2vw, 17px);
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.highlight {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.bioCtas {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+  box-shadow: 0 4px 20px rgba(91, 140, 255, 0.4);
+}
+
+.primaryCta:hover {
+  box-shadow: 0 8px 32px rgba(91, 140, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  text-decoration: none;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.secondaryCta:hover {
+  color: var(--color-text);
+  border-color: var(--color-primary);
+  background: rgba(91, 140, 255, 0.07);
+}
+
+/* ===== STATS ===== */
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.statItem {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.statItem:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--glow-primary);
+}
+
+.statValue {
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ===== SKILLS ===== */
+.skillsSection {
+  margin-top: 0;
+}
+
+.skillsHeaderContainer {
+  text-align: center;
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.skillsTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.skillsHighlight {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 15px rgba(91, 140, 255, 0.4));
+}
+
+.skillsSubtitle {
+  font-size: clamp(15px, 1.5vw, 18px);
+  color: var(--color-text-muted);
+  max-width: 600px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.skillCard {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  overflow: hidden;
+  cursor: default;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-spring);
+}
+
+.skillCard:hover {
+  border-color: var(--skill-color, var(--color-primary));
+  box-shadow: 0 8px 40px color-mix(in srgb, var(--skill-color, var(--color-primary)) 25%, transparent);
+}
+
+.skillCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.skillIcon {
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(var(--skill-color, var(--color-primary)), 0.1);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--skill-color, var(--color-primary)) 12%, transparent);
+}
+
+.skillCategory {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skillTag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  letter-spacing: 0.02em;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.skillCard:hover .skillTag {
+  color: var(--color-text);
+  border-color: color-mix(in srgb, var(--skill-color, var(--color-primary)) 30%, transparent);
+  background: color-mix(in srgb, var(--skill-color, var(--color-primary)) 8%, transparent);
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+  border-radius: var(--radius-lg);
+}
+
+.skillCard:hover .cardGlow {
+  opacity: 1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skillsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bioCtas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .primaryCta,
+  .secondaryCta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

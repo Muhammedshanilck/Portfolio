@@ -1,0 +1,746 @@
+/* ══════════════════════════════════════════════
+   MOBILE HERO — lightweight static version
+   ══════════════════════════════════════════════ */
+.mobileHero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 24px 80px;
+}
+
+/* Static first-frame background */
+.mobileBg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/frames/ezgif-frame-001.jpg');
+  background-size: cover;
+  background-position: center 20%;
+  filter: blur(12px) contrast(1.1) brightness(0.8);
+  transform: scale(1.1);
+  /* Prevents blurred edges from showing */
+  z-index: 0;
+}
+
+/* Dark gradient so text is readable */
+.mobileFocusOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(5, 5, 20, 0.4) 0%, rgba(5, 5, 20, 0.85) 100%),
+    linear-gradient(to bottom, rgba(5, 5, 20, 0.4) 0%, rgba(5, 5, 20, 0.7) 100%);
+  z-index: 1;
+}
+
+.mobileContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 480px;
+  width: 100%;
+  padding-top: 80px;
+  /* clear navbar */
+  pointer-events: none;
+}
+
+.mobileGreeting {
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 400;
+  color: rgba(240, 244, 255, 0.75);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.mobileName {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(38px, 10vw, 64px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 8px;
+  animation: nameGlow 4s infinite alternate ease-in-out;
+}
+
+@keyframes nameGlow {
+  0% { text-shadow: 0 0 20px rgba(91, 140, 255, 0.4); }
+  100% { text-shadow: 0 0 45px rgba(91, 140, 255, 0.7), 0 0 10px rgba(255, 255, 255, 0.3); }
+}
+
+.mobileNameAccent {
+  background: linear-gradient(135deg, #5b8cff 0%, #7fd6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(91, 140, 255, 0.55));
+  animation: accentGlow 4s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes accentGlow {
+  0% { filter: drop-shadow(0 0 10px rgba(127, 214, 255, 0.3)); }
+  100% { filter: drop-shadow(0 0 35px rgba(127, 214, 255, 0.6)); }
+}
+
+.mobileTagline {
+  font-size: clamp(14px, 3.5vw, 17px);
+  color: rgba(240, 244, 255, 0.7);
+  line-height: 1.65;
+  max-width: 360px;
+}
+
+.mobileTypewriter {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileCtas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+  pointer-events: auto;
+}
+
+.mobileCtaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #5b8cff 0%, #7fd6ff 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(91, 140, 255, 0.45);
+  transition: box-shadow 0.25s, transform 0.25s;
+  touch-action: manipulation;
+}
+
+.mobileCtaPrimary:active {
+  transform: scale(0.97);
+}
+
+.mobileCtaSecondary {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(240, 244, 255, 0.75);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 24px;
+  border-radius: 9999px;
+  border: 1px solid rgba(91, 140, 255, 0.3);
+  text-decoration: none;
+  transition: color 0.25s, border-color 0.25s;
+  touch-action: manipulation;
+}
+
+.mobileCtaSecondary:active {
+  color: #fff;
+}
+
+.mobileScrollHint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(91, 140, 255, 0.7);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.mobileParticlesContainer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.mobileStardust {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  filter: blur(1px) drop-shadow(0 0 10px #7fd6ff);
+  box-shadow: 0 0 20px rgba(127, 214, 255, 0.4);
+}
+
+.scrollBounceIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 6px;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ══════════════════════════════════════════════
+   DESKTOP HERO — canvas + GSAP (unchanged)
+   ══════════════════════════════════════════════ */
+.heroContainer {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+/* The sticky wrapper holds canvas + overlays at top of viewport */
+.stickyWrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Canvas takes full viewport */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-image: url('/frames/ezgif-frame-001.jpg');
+  background-size: cover;
+  background-position: center;
+
+  /* 
+    Enhancement Pass:
+    - Forces crisp edges vs soft bilinear scaling 
+    - Contrast/Brightness boost to make white text pop out of the dark frame
+  */
+  image-rendering: high-quality;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.1) brightness(1.05) saturate(1.1);
+  -webkit-filter: contrast(1.1) brightness(1.05) saturate(1.1);
+  will-change: transform;
+}
+
+/* Vignette for depth */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+      transparent 40%,
+      rgba(5, 5, 16, 0.4) 100%);
+  pointer-events: none;
+}
+
+/* Bottom gradient fading into the rest of the site */
+.bottomFade {
+  position: absolute;
+  bottom: -4px;
+  /* Slight overlap to kill 1px lines */
+  left: 0;
+  right: 0;
+  height: clamp(300px, 45vh, 600px);
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(5, 5, 16, 0.2) 20%,
+      rgba(5, 5, 16, 0.6) 45%,
+      var(--color-bg) 85%,
+      var(--color-bg) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Scroll spacer — creates scroll distance */
+.scrollSpacer {
+  width: 100%;
+}
+
+/* ===== LOADING SCREEN ===== */
+.loadingScreen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  z-index: 20;
+  gap: 28px;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.loadingLogo {
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  background: linear-gradient(160deg,
+      #ffffff 0%,
+      #dce8ff 40%,
+      #a8c8ff 80%,
+      #c8e0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter:
+    drop-shadow(0 0 10px rgba(180, 210, 255, 0.6)) drop-shadow(0 0 30px rgba(91, 140, 255, 0.3));
+}
+
+/* The golden dot on loading screen */
+.loadingLogo span {
+  background: linear-gradient(135deg, #FFD166 0%, #FF9F1C 60%, #FFB347 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(255, 180, 60, 0.8));
+}
+
+.loadingBarTrack {
+  width: clamp(200px, 40vw, 320px);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.loadingBarFill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.2s ease;
+  box-shadow: 0 0 12px rgba(91, 140, 255, 0.8);
+}
+
+.loadingText {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* ===== STAR-FORGE PARTICLES ===== */
+.starForgeContainer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.loadingStar {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  filter: blur(1px) drop-shadow(0 0 8px #5b8cff);
+  box-shadow: 0 0 15px #5b8cff;
+}
+
+.loadingBarContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 64px;
+}
+
+/* ===== TEXT OVERLAYS ===== */
+.textOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: clamp(80px, 12vh, 140px);
+  text-align: center;
+  transition: opacity 0.25s ease;
+  z-index: 10;
+}
+
+/* First overlay — greeting */
+.overlayGreeting {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 400;
+  color: rgba(240, 244, 255, 0.7);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.overlayName {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #5b8cff 0%, #7fd6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(91, 140, 255, 0.5));
+  margin-bottom: 16px;
+  line-height: 1.1;
+  animation: namePulse 3s infinite alternate ease-in-out;
+}
+
+@keyframes namePulse {
+  0% {
+    filter: drop-shadow(0 0 30px rgba(91, 140, 255, 0.3));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 50px rgba(91, 140, 255, 0.7));
+  }
+}
+
+.overlayTagline {
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: rgba(240, 244, 255, 0.75);
+  font-weight: 400;
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+/* Mid overlay */
+.overlayMid {
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+.overlayMidSub {
+  font-size: clamp(15px, 1.6vw, 20px);
+  color: rgba(127, 214, 255, 0.85);
+  letter-spacing: 0.05em;
+}
+
+/* End overlay */
+.overlayEnd {
+  font-size: clamp(16px, 2vw, 24px);
+  color: rgba(240, 244, 255, 0.7);
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+
+.overlayEndAccent {
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 700;
+  background: linear-gradient(135deg, #5b8cff 0%, #a78bfa 50%, #7fd6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.4));
+}
+
+/* ===== TYPEWRITER OVERLAY ===== */
+.heroTypewriterOverlay {
+  position: absolute;
+  bottom: clamp(240px, 28vh, 300px);
+  /* Raised up as requested */
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* ===== SCROLL INDICATOR ===== */
+.scrollIndicator {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+  gap: 8px;
+}
+
+.scrollText {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #5b8cff 0%, #7fd6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(91, 140, 255, 0.5));
+}
+
+.scrollChevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-primary);
+}
+
+.chevronSvg {
+  filter: drop-shadow(0 0 5px rgba(91, 140, 255, 0.4));
+  transition: filter 0.3s ease;
+}
+
+.scrollIndicator:hover .chevronSvg {
+  filter: drop-shadow(0 0 10px rgba(91, 140, 255, 0.8));
+}
+
+.scrollChevrons svg:first-child {
+  opacity: 0.4;
+}
+
+/* ===== HERO TERMINAL: DIGITAL SOUL (Breathes life into image text) ===== */
+.terminalOverlay {
+  position: absolute;
+  top: 47%;
+  /* Centers the pulse system within the monitor screen */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(52%, 800px);
+  /* SYNCED WITH NAVBAR */
+  height: clamp(400px, 62vh, 720px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 12px;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(circle at center, rgba(0, 212, 255, 0.03) 0%, transparent 85%);
+}
+
+/* Centered energy ring expanding outward */
+.sonarPing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border: 1.5px solid rgba(0, 212, 255, 0.35);
+  border-radius: 50%;
+  animation: sonarWave 6s infinite ease-out;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes sonarWave {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    border-width: 2px;
+  }
+
+  35% {
+    opacity: 0.8;
+  }
+
+  100% {
+    width: 140%;
+    height: 250%;
+    opacity: 0;
+    border-width: 0.5px;
+  }
+}
+
+/* Sub-pixel horizontal scanning lines for that futuristic CRT look */
+/* Moving scanlines */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.03) 50%);
+  background-size: 100% 6px;
+  z-index: 1;
+  opacity: 0.4;
+  animation: scanMove 4s linear infinite;
+}
+
+@keyframes scanMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 100px;
+  }
+}
+
+/* Diagonal light sweep - CINEMATIC SHIMMER */
+.shimmer {
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0) 25%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0) 75%,
+      transparent 100%);
+  transform: skewX(-20deg);
+  animation: shimmerAnim 2.5s infinite linear;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@keyframes shimmerAnim {
+  0% {
+    left: -150%;
+  }
+
+  100% {
+    left: 150%;
+  }
+}
+
+/* Semi-random digital flickers - ACCELERATED */
+.glitchSpark {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 212, 255, 0.04);
+  opacity: 0;
+  animation: flickerSpark 2s infinite;
+  /* Previously 8s */
+  z-index: 3;
+  pointer-events: none;
+}
+
+@keyframes flickerSpark {
+
+  0%,
+  15%,
+  17%,
+  19%,
+  30%,
+  32%,
+  50%,
+  52%,
+  54%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+
+  16%,
+  18%,
+  31%,
+  51%,
+  53% {
+    opacity: 1;
+  }
+}
+
+/* Gentle 'breathing' pulse - ACCELERATED */
+.screenPulse {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+      rgba(91, 140, 255, 0.03) 0%,
+      transparent 70%);
+  animation: glowPulse 2s infinite alternate ease-in-out;
+  /* Previously 5s */
+  z-index: 1;
+}
+
+@keyframes glowPulse {
+  0% {
+    opacity: 0.3;
+    transform: scale(1.0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .terminalOverlay {
+    width: 82%;
+    height: clamp(300px, 60vh, 600px);
+    top: 42%;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .terminalOverlay {
+    width: 92%;
+    height: 48vh;
+    top: 41%;
+    border-radius: 12px;
+  }
+
+  .heroTypewriterOverlay {
+    bottom: clamp(100px, 14vh, 160px);
+  }
+
+  .scrollIndicator {
+    bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminalOverlay {
+    width: 95%;
+    height: 42vh;
+    /* Slightly taller for small phones */
+    top: 40%;
+    border-radius: 8px;
+  }
+}
+
+.textOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* Ensure padding doesn't break layout */
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: clamp(60px, 12vh, 140px);
+  padding-left: 20px;
+  padding-right: 20px;
+  text-align: center;
+  transition: opacity 0.25s ease;
+  z-index: 10;
+}

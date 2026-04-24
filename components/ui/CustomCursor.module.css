@@ -1,0 +1,34 @@
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  /* Your exact accent-primary color from the provided source */
+  border: 1.5px solid #7B61FF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  mix-blend-mode: difference;
+  /* Removal of transform transition: Prevent conflict with the JS LERP loop */
+  transition: border-color 0.15s ease-out, opacity 0.3s ease;
+}
+
+.visible {
+  opacity: 1;
+}
+
+/* Your exact hover scale from your source */
+.active {
+  transform: scale(2);
+  /* Your exact accent-secondary color for the hovered state */
+  border-color: #00D4FF;
+}
+
+/* Hide on touch devices as in your source */
+@media (pointer: coarse) {
+  .cursorRing {
+    display: none;
+  }
+}
